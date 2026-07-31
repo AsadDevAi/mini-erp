@@ -58,8 +58,22 @@ export default function SubmitHomeworkDialog({ homework, onSubmitted }: Props) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={
-        <Button size="sm" disabled={isExpired} className="gap-2">
-          <Send className="h-4 w-4" />
+        <Button
+          size="sm"
+          disabled={isExpired}
+          style={{
+            background: isExpired ? "rgba(100,116,139,0.3)" : "linear-gradient(135deg, #10b981, #059669)",
+            color: isExpired ? "#64748b" : "white",
+            border: "none",
+            borderRadius: "8px",
+            fontWeight: 600,
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "5px",
+            cursor: isExpired ? "not-allowed" : "pointer",
+          }}
+        >
+          <Send size={14} />
           Topshirish
         </Button>
       } />
@@ -84,9 +98,21 @@ export default function SubmitHomeworkDialog({ homework, onSubmitted }: Props) {
             <div className="flex items-center gap-2">
               <label
                 htmlFor="answer-file"
-                className="flex items-center gap-2 cursor-pointer border rounded-md px-3 py-2 text-sm hover:bg-muted transition-colors"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  cursor: "pointer",
+                  background: "rgba(30,41,59,0.8)",
+                  border: "1px solid rgba(255,255,255,0.15)",
+                  borderRadius: "8px",
+                  padding: "8px 14px",
+                  fontSize: "0.87rem",
+                  color: "#94a3b8",
+                  transition: "all 0.2s",
+                }}
               >
-                <Upload className="h-4 w-4" />
+                <Upload size={15} />
                 {file ? file.name : "Fayl tanlang"}
               </label>
               <input

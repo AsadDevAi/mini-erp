@@ -56,8 +56,21 @@ export default function CreateHomeworkDialog({ groupId, topics, onCreated }: Pro
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={
-        <Button size="sm" className="gap-2">
-          <Plus className="h-4 w-4" />
+        <Button
+          size="sm"
+          style={{
+            background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+            color: "white",
+            border: "none",
+            borderRadius: "8px",
+            fontWeight: 600,
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "5px",
+            cursor: "pointer",
+          }}
+        >
+          <Plus size={14} />
           Uy ishi berish
         </Button>
       } />
@@ -103,7 +116,17 @@ export default function CreateHomeworkDialog({ groupId, topics, onCreated }: Pro
                 id="hw-topic"
                 value={topicId}
                 onChange={(e) => setTopicId(e.target.value)}
-                className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                style={{
+                  width: "100%",
+                  borderRadius: "8px",
+                  padding: "8px 12px",
+                  background: "rgba(30,41,59,0.8)",
+                  border: "1px solid rgba(255,255,255,0.15)",
+                  color: "#e2e8f0",
+                  fontSize: "0.9rem",
+                  outline: "none",
+                  cursor: "pointer",
+                }}
               >
                 <option value="">Mavzusiz</option>
                 {topics.map((t: any) => (

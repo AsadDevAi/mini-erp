@@ -47,8 +47,21 @@ export default function CreateTopicDialog({ groupId, onCreated }: Props) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={
-        <Button size="sm" className="gap-2">
-          <Plus className="h-4 w-4" />
+        <Button
+          size="sm"
+          style={{
+            background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+            color: "white",
+            border: "none",
+            borderRadius: "8px",
+            fontWeight: 600,
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "5px",
+            cursor: "pointer",
+          }}
+        >
+          <Plus size={14} />
           Mavzu qo'shish
         </Button>
       } />
@@ -69,7 +82,7 @@ export default function CreateTopicDialog({ groupId, onCreated }: Props) {
           </div>
           <div className="space-y-1">
             <Label>Matn (Markdown)</Label>
-            <div data-color-mode="light">
+            <div data-color-mode="dark">
               <MDEditor value={content} onChange={(v) => setContent(v || "")} height={300} />
             </div>
           </div>

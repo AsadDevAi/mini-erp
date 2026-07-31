@@ -67,8 +67,20 @@ export default function SubmissionsDialog({ homeworkId, homeworkTitle }: Props) 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={
-        <Button size="sm" variant="outline" className="gap-2">
-          <ClipboardList className="h-4 w-4" />
+        <Button
+          size="sm"
+          variant="outline"
+          style={{
+            borderColor: "rgba(255,255,255,0.2)",
+            background: "rgba(255,255,255,0.06)",
+            color: "#cbd5e1",
+            borderRadius: "8px",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "5px",
+          }}
+        >
+          <ClipboardList size={14} />
           Javoblar
         </Button>
       } />
@@ -79,48 +91,92 @@ export default function SubmissionsDialog({ homeworkId, homeworkTitle }: Props) 
         <div className="mt-4 space-y-3">
           {loading ? (
             Array.from({ length: 3 }).map((_, i) => (
-              <Skeleton key={i} className="h-20 w-full rounded-lg" />
+              <div
+                key={i}
+                style={{
+                  height: "80px",
+                  borderRadius: "10px",
+                  background: "rgba(255,255,255,0.05)",
+                }}
+              />
             ))
           ) : submissions.length === 0 ? (
-            <p className="text-center text-muted-foreground py-8">Hali hech kim topshirmagan</p>
+            <p style={{ textAlign: "center", color: "#64748b", padding: "2rem 0" }}>Hali hech kim topshirmagan</p>
           ) : (
             submissions.map((sub: any) => (
               <div
                 key={sub._id}
-                className="border rounded-lg p-4 space-y-2"
+                style={{
+                  background: "rgba(255,255,255,0.05)",
+                  border: "1px solid rgba(255,255,255,0.1)",
+                  borderRadius: "12px",
+                  padding: "1rem",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "0.5rem",
+                }}
               >
-                <div className="flex items-center justify-between">
+                <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between" }}>
                   <div>
-                    <p className="font-medium">{sub.studentId?.fullName}</p>
-                    <p className="text-xs text-muted-foreground">{sub.studentId?.email}</p>
-                    <p className="text-xs text-muted-foreground">
+                    <p style={{ fontWeight: 600, color: "#e2e8f0", fontSize: "0.95rem" }}>{sub.studentId?.fullName}</p>
+                    <p style={{ fontSize: "0.75rem", color: "#64748b" }}>{sub.studentId?.email}</p>
+                    <p style={{ fontSize: "0.75rem", color: "#64748b" }}>
                       {new Date(sub.submittedAt).toLocaleString("uz-UZ")}
                     </p>
                   </div>
-                  <Badge variant={sub.status === "graded" ? "default" : "secondary"}>
+                  <span
+                    style={{
+                      padding: "3px 10px",
+                      borderRadius: "6px",
+                      fontSize: "0.78rem",
+                      fontWeight: 600,
+                      background: sub.status === "graded" ? "rgba(16,185,129,0.2)" : "rgba(255,255,255,0.08)",
+                      border: sub.status === "graded" ? "1px solid rgba(16,185,129,0.4)" : "1px solid rgba(255,255,255,0.12)",
+                      color: sub.status === "graded" ? "#34d399" : "#94a3b8",
+                    }}
+                  >
                     {sub.status === "graded" ? `${sub.score}/100` : "Tekshirilmagan"}
-                  </Badge>
+                  </span>
                 </div>
                 {sub.textAnswer && (
-                  <p className="text-sm bg-muted rounded p-2">{sub.textAnswer}</p>
+                  <p
+                    style={{
+                      fontSize: "0.87rem",
+                      background: "rgba(255,255,255,0.06)",
+                      borderRadius: "8px",
+                      padding: "0.6rem 0.8rem",
+                      color: "#cbd5e1",
+                      lineHeight: 1.6,
+                    }}
+                  >
+                    {sub.textAnswer}
+                  </p>
                 )}
                 {sub.fileUrl && (
                   <a
                     href={sub.fileUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-sm text-blue-500 hover:underline"
+                    style={{ display: "inline-flex", alignItems: "center", gap: "5px", color: "#60a5fa", fontSize: "0.85rem" }}
                   >
-                    <ExternalLink className="h-3 w-3" />
+                    <ExternalLink size={13} />
                     Fayl ko'rish
                   </a>
                 )}
                 {sub.feedback && (
-                  <p className="text-sm text-muted-foreground italic">Izoh: {sub.feedback}</p>
+                  <p style={{ fontSize: "0.83rem", color: "#94a3b8", fontStyle: "italic" }}>Izoh: {sub.feedback}</p>
                 )}
                 {gradingId === sub._id ? (
-                  <div className="space-y-2 pt-2 border-t">
-                    <div className="flex gap-2">
+                  <div
+                    style={{
+                      paddingTop: "0.75rem",
+                      borderTop: "1px solid rgba(255,255,255,0.08)",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "0.5rem",
+                    }}
+                  >
+                    <div style={{ display: "flex", gap: "0.5rem" }}>
                       <Input
                         type="number"
                         min={0}
@@ -128,17 +184,17 @@ export default function SubmissionsDialog({ homeworkId, homeworkTitle }: Props) 
                         placeholder="Ball (0-100)"
                         value={score}
                         onChange={(e) => setScore(e.target.value)}
-                        className="w-32"
+                        style={{ width: "130px", flexShrink: 0 }}
                       />
                       <Textarea
                         placeholder="Izoh (ixtiyoriy)"
                         value={feedback}
                         onChange={(e) => setFeedback(e.target.value)}
                         rows={2}
-                        className="flex-1"
+                        style={{ flex: 1 }}
                       />
                     </div>
-                    <div className="flex gap-2">
+                    <div style={{ display: "flex", gap: "0.5rem" }}>
                       <Button
                         size="sm"
                         onClick={() => handleGrade(sub._id)}

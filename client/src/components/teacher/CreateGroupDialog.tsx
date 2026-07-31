@@ -45,8 +45,23 @@ export default function CreateGroupDialog({ onCreated }: Props) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={
-        <Button className="gap-2">
-          <Plus className="h-4 w-4" />
+        <Button
+          style={{
+            background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+            color: "white",
+            border: "none",
+            padding: "0.5rem 1.2rem",
+            borderRadius: "10px",
+            fontWeight: 600,
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "6px",
+            cursor: "pointer",
+            boxShadow: "0 4px 14px rgba(99,102,241,0.35)",
+            fontSize: "0.9rem",
+          }}
+        >
+          <Plus size={16} />
           Yangi guruh
         </Button>
       } />

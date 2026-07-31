@@ -46,8 +46,23 @@ export default function JoinGroupDialog({ onJoined }: Props) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={
-        <Button className="gap-2">
-          <LogIn className="h-4 w-4" />
+        <Button
+          style={{
+            background: "linear-gradient(135deg, #10b981, #059669)",
+            color: "white",
+            border: "none",
+            padding: "0.5rem 1.2rem",
+            borderRadius: "10px",
+            fontWeight: 600,
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "6px",
+            cursor: "pointer",
+            boxShadow: "0 4px 14px rgba(16,185,129,0.3)",
+            fontSize: "0.9rem",
+          }}
+        >
+          <LogIn size={16} />
           Guruhga qo'shilish
         </Button>
       } />
