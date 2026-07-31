@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { useUser } from "@clerk/clerk-react";
+import { DEMO_USER } from "@/App";
 import { useGroups } from "@/hooks/useGroups";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -10,7 +10,7 @@ import { Users, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function TeacherDashboard() {
-  const { user } = useUser();
+  const user = DEMO_USER;
   const { groups, loading, refetch } = useGroups("teacher");
   const navigate = useNavigate();
 
@@ -20,7 +20,7 @@ export default function TeacherDashboard() {
       <main className="container mx-auto px-4 py-8 max-w-5xl">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-2xl font-bold">Xush kelibsiz, {user?.firstName}!</h1>
+            <h1 className="text-2xl font-bold">Xush kelibsiz, {user?.fullName}!</h1>
             <p className="text-muted-foreground text-sm mt-1">O'qituvchi paneli</p>
           </div>
           <CreateGroupDialog onCreated={refetch} />

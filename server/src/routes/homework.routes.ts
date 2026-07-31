@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { requireAuth } from "@clerk/express";
+import { requireAuth } from "../middleware/authBypass";
 import { requireRole } from "../middleware/role";
 import {
   createHomeworkController,

@@ -1,7 +1,8 @@
-import { useUser } from "@clerk/clerk-react";
+import { DEMO_USER } from "@/App";
 
+// VAQTINCHA: Clerk auth o'chirilgan — demo user roli qaytariladi
 export const useRole = () => {
-  const { user, isLoaded } = useUser();
-  const role = user?.publicMetadata?.role as "teacher" | "student" | undefined;
-  return { role, isLoaded };
+  const role = DEMO_USER.publicMetadata.role as "teacher" | "student";
+  return { role, isLoaded: true };
 };
+

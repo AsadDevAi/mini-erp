@@ -1,10 +1,9 @@
 import { Request, Response, NextFunction } from "express";
-import { clerkClient } from "@clerk/express";
 import User from "../models/User";
 
+// VAQTINCHA: demo bypass rejimi — barcha rol tekshiruvlari o'chirilgan
 export const requireRole = (role: "teacher" | "student") => {
   return async (req: Request, res: Response, next: NextFunction) => {
-    // Vaqtincha test va deploy uchun rol tekshiruvini aylanib o'tamiz
     next();
   };
 };
@@ -16,10 +15,24 @@ export const attachUser = async (req: Request, res: Response, next: NextFunction
       next();
       return;
     }
-    const user = await User.findOne({ clerkId: auth.userId });
+    let user = await User.findOne({ clerkId: auth.userId });
+    // Demo mode: agar user topilmasa avtomatik yaratamiz
+    if (!user) {
+      user = await User.findOneAndUpdate(
+        { clerkId: auth.userId },
+        {
+          clerkId: auth.userId,
+          email: "demo@example.com",
+          fullName: "Demo Foydalanuvchi",
+          role: "student",
+        },
+        { upsert: true, new: true }
+      );
+    }
     (req as any).dbUser = user;
     next();
   } catch {
     next();
   }
 };
+

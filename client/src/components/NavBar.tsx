@@ -1,8 +1,7 @@
-import { UserButton } from "@clerk/clerk-react";
 import { Link } from "react-router-dom";
 import { useRole } from "@/hooks/useRole";
+import { DEMO_USER } from "@/App";
 import { GraduationCap } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 export default function NavBar() {
   const { role } = useRole();
@@ -15,16 +14,20 @@ export default function NavBar() {
           <GraduationCap className="h-6 w-6" />
           <span>EduPlatform</span>
         </Link>
-        <div className="flex items-center gap-4">
-          <UserButton
-            appearance={{
-              elements: {
-                userButtonAvatarBox: "w-9 h-9",
-              },
-            }}
-          />
+        <div className="flex items-center gap-3">
+          {/* VAQTINCHA: Clerk UserButton o'rniga demo avatar */}
+          <span className="text-sm text-muted-foreground hidden sm:block">
+            {DEMO_USER.primaryEmailAddress.emailAddress}
+          </span>
+          <div
+            className="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold text-sm"
+            title={DEMO_USER.fullName}
+          >
+            {DEMO_USER.fullName.charAt(0)}
+          </div>
         </div>
       </div>
     </header>
   );
 }
+

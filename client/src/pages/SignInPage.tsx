@@ -1,22 +1,6 @@
-import { SignIn } from "@clerk/clerk-react";
+import { Navigate } from "react-router-dom";
 
+// VAQTINCHA: auth o'chirilgan — to'g'ridan-to'g'ri student dashboard ga yo'naltiramiz
 export default function SignInPage() {
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-950 via-slate-900 to-indigo-950">
-      <div className="flex flex-col items-center gap-6">
-        <div className="text-center">
-          <h1 className="text-3xl font-bold text-white mb-2">EduPlatform</h1>
-          <p className="text-slate-400 text-sm">O'qituvchi va o'quvchilar uchun ta'lim tizimi</p>
-        </div>
-        <SignIn
-          appearance={{
-            elements: {
-              rootBox: "w-full",
-              card: "shadow-2xl border border-white/10",
-            },
-          }}
-        />
-      </div>
-    </div>
-  );
+  return <Navigate to="/student" replace />;
 }

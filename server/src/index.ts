@@ -1,7 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import { clerkMiddleware } from "@clerk/express";
+import { demoAuthMiddleware } from "./middleware/authBypass";
 import { connectDB } from "./config/db";
 import "./config/cloudinary";
 import userRoutes from "./routes/user.routes";
@@ -14,10 +14,11 @@ import { errorHandler } from "./middleware/errorHandler";
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-if (!process.env.CLERK_SECRET_KEY || !process.env.CLERK_PUBLISHABLE_KEY) {
-  console.error("CLERK KEYS MISSING! Check your .env file.");
-  process.exit(1);
-}
+// VAQTINCHA: Clerk auth tekshiruvi o'chirilgan (demo bypass rejimi)
+// if (!process.env.CLERK_SECRET_KEY || !process.env.CLERK_PUBLISHABLE_KEY) {
+//   console.error("CLERK KEYS MISSING! Check your .env file.");
+//   process.exit(1);
+// }
 
 if (!process.env.MONGODB_URI) {
   console.error("MONGODB_URI MISSING! Check your .env file.");
@@ -32,12 +33,8 @@ app.use(
 );
 
 app.use(express.json());
-app.use(
-  clerkMiddleware({
-    secretKey: process.env.CLERK_SECRET_KEY,
-    publishableKey: process.env.CLERK_PUBLISHABLE_KEY,
-  })
-);
+// VAQTINCHA: Clerk middleware o'rniga demo bypass
+app.use(demoAuthMiddleware);
 
 app.use("/api/users", userRoutes);
 app.use("/api/groups", groupRoutes);
