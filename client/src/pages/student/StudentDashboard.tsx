@@ -1,11 +1,9 @@
 import { useNavigate } from "react-router-dom";
 import { DEMO_USER } from "@/App";
 import { useGroups } from "@/hooks/useGroups";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
 import JoinGroupDialog from "@/components/student/JoinGroupDialog";
 import NavBar from "@/components/NavBar";
-import { Users, ArrowRight, GraduationCap } from "lucide-react";
+import { Users, ArrowRight, GraduationCap, Plus } from "lucide-react";
 
 export default function StudentDashboard() {
   const user = DEMO_USER;
@@ -13,58 +11,158 @@ export default function StudentDashboard() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-950 dark:to-slate-900">
+    <div
+      style={{
+        minHeight: "100vh",
+        background: "linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%)",
+        fontFamily: "'Inter', 'Segoe UI', sans-serif",
+      }}
+    >
       <NavBar />
-      <main className="container mx-auto px-4 py-8 max-w-5xl">
-        <div className="flex items-center justify-between mb-8">
+      <main style={{ maxWidth: "1024px", margin: "0 auto", padding: "2rem 1.5rem" }}>
+        {/* Header */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            marginBottom: "2rem",
+            flexWrap: "wrap",
+            gap: "1rem",
+          }}
+        >
           <div>
-            <h1 className="text-2xl font-bold">Salom, {user?.fullName}!</h1>
-            <p className="text-muted-foreground text-sm mt-1">O'quvchi paneli</p>
+            <h1 style={{ fontSize: "1.75rem", fontWeight: 800, color: "#f1f5f9", margin: 0 }}>
+              Salom, {user?.fullName}! 👋
+            </h1>
+            <p style={{ color: "#94a3b8", marginTop: "0.4rem", fontSize: "0.95rem" }}>
+              O'quvchi paneli
+            </p>
           </div>
           <JoinGroupDialog onJoined={refetch} />
         </div>
 
+        {/* Content */}
         {loading ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "1rem" }}>
             {Array.from({ length: 3 }).map((_, i) => (
-              <Skeleton key={i} className="h-32 rounded-xl" />
+              <div
+                key={i}
+                style={{
+                  height: "140px",
+                  borderRadius: "16px",
+                  background: "rgba(255,255,255,0.05)",
+                  animation: "pulse 1.5s ease-in-out infinite",
+                }}
+              />
             ))}
           </div>
         ) : groups.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-24 text-center">
-            <div className="w-16 h-16 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center mb-4">
-              <GraduationCap className="h-8 w-8 text-blue-500" />
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "5rem 2rem",
+              textAlign: "center",
+              background: "rgba(255,255,255,0.04)",
+              borderRadius: "20px",
+              border: "1px solid rgba(255,255,255,0.08)",
+            }}
+          >
+            <div
+              style={{
+                width: "72px",
+                height: "72px",
+                borderRadius: "20px",
+                background: "rgba(16,185,129,0.15)",
+                border: "1px solid rgba(16,185,129,0.3)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                marginBottom: "1.5rem",
+              }}
+            >
+              <GraduationCap size={32} color="#34d399" />
             </div>
-            <h2 className="text-xl font-semibold mb-2">Siz hali hech qaysi guruhda yo'qsiz</h2>
-            <p className="text-muted-foreground mb-6 max-w-xs">
+            <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "#e2e8f0", margin: "0 0 0.75rem" }}>
+              Siz hali hech qaysi guruhda yo'qsiz
+            </h2>
+            <p style={{ color: "#64748b", marginBottom: "2rem", maxWidth: "300px", lineHeight: 1.6 }}>
               O'qituvchingizdan taklif kodini olib guruhga qo'shiling
             </p>
             <JoinGroupDialog onJoined={refetch} />
           </div>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "1rem" }}>
             {groups.map((group: any) => (
-              <Card
+              <div
                 key={group._id}
-                className="cursor-pointer hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 group"
                 onClick={() => navigate(`/student/groups/${group._id}`)}
+                style={{
+                  background: "rgba(255,255,255,0.06)",
+                  border: "1px solid rgba(255,255,255,0.1)",
+                  borderRadius: "16px",
+                  padding: "1.5rem",
+                  cursor: "pointer",
+                  transition: "all 0.2s ease",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "0.75rem",
+                }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLDivElement).style.background = "rgba(255,255,255,0.1)";
+                  (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(16,185,129,0.4)";
+                  (e.currentTarget as HTMLDivElement).style.transform = "translateY(-2px)";
+                  (e.currentTarget as HTMLDivElement).style.boxShadow = "0 8px 24px rgba(0,0,0,0.3)";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLDivElement).style.background = "rgba(255,255,255,0.06)";
+                  (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(255,255,255,0.1)";
+                  (e.currentTarget as HTMLDivElement).style.transform = "translateY(0)";
+                  (e.currentTarget as HTMLDivElement).style.boxShadow = "none";
+                }}
               >
-                <CardHeader className="pb-3">
-                  <div className="flex items-start justify-between">
-                    <CardTitle className="text-base leading-tight">{group.name}</CardTitle>
-                    <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors mt-0.5 flex-shrink-0" />
+                <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between" }}>
+                  <div
+                    style={{
+                      width: "40px",
+                      height: "40px",
+                      borderRadius: "12px",
+                      background: "rgba(16,185,129,0.2)",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <GraduationCap size={20} color="#34d399" />
                   </div>
+                  <ArrowRight size={16} color="#475569" />
+                </div>
+                <div>
+                  <div style={{ fontWeight: 700, color: "#f1f5f9", fontSize: "1rem" }}>{group.name}</div>
                   {group.description && (
-                    <p className="text-xs text-muted-foreground line-clamp-2">{group.description}</p>
+                    <div
+                      style={{
+                        color: "#64748b",
+                        fontSize: "0.82rem",
+                        marginTop: "0.3rem",
+                        overflow: "hidden",
+                        display: "-webkit-box",
+                        WebkitLineClamp: 2,
+                        WebkitBoxOrient: "vertical" as any,
+                      }}
+                    >
+                      {group.description}
+                    </div>
                   )}
-                </CardHeader>
-                <CardContent>
-                  <div className="flex items-center gap-1 text-sm text-muted-foreground">
-                    <Users className="h-4 w-4" />
-                    A'zo bo'lgansiz
-                  </div>
-                </CardContent>
-              </Card>
+                </div>
+                <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "#64748b", fontSize: "0.82rem" }}>
+                  <Users size={13} />
+                  A'zo bo'lgansiz
+                </div>
+              </div>
             ))}
           </div>
         )}
@@ -72,3 +170,4 @@ export default function StudentDashboard() {
     </div>
   );
 }
+
